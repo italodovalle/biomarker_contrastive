@@ -188,9 +188,9 @@ if __name__ == '__main__':
     parser.add_argument('--outdir', dest='outdir', action='store', type=str, help = 'Outdir', default='output')
     parser.add_argument('--features', required=True, dest='features', action = 'store', type = str, help = 'Feature Matrix')
     parser.add_argument('--response', required=True, dest='response', action = 'store', type = str, help = 'Drug Response Data')
-    parser.add_argument('--loss', dest = 'loss', action = 'store', type=float, help = 'Loss', default=7e-6)
     parser.add_argument('--nepochs', dest = 'epochs', action = 'store', type=int, help = 'N Epochs', default=500)
     parser.add_argument('--oncokb', dest = 'oncokbfile', action = 'store', type=str, help = 'OncoKB genes')
+    parser.add_argument('--lr', dest = 'lr', action = 'store', type = float, help = 'Learning Rate', default=7e-6)
     
 
     if len(sys.argv) <= 1:
@@ -203,7 +203,7 @@ if __name__ == '__main__':
     
     DRUG = args.drug
     CONTROL_DRUG = args.control
-    LR = args.loss
+    LR = args.lr
     NPOCHS = args.epochs
     OUTDIR = os.path.abspath(args.outdir) + '/'
     features = args.features
@@ -215,7 +215,10 @@ if __name__ == '__main__':
     res_dir = OUTDIR + f'{DRUG}_{CONTROL_DRUG}/'
 
     if not os.path.exists(res_dir):
-        os.mkdir(res_dir)
+        print (f'Creating outdir: {res_dir}')
+        os.makedirs(res_dir)
+    else:
+        print (f'Outir exists: {res_dir}')
 
     logging.basicConfig(
         filename= res_dir + f"get_predictions.log",   # log file name
